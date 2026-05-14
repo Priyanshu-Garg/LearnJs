@@ -16,18 +16,13 @@
     <button
       onclick=" let computerChoice=generateComputerChoice();
       
-      let userchoice='bat';
+      let userchoice='Bat';
+
   console.log('you have chosen bat');
  
-  let resultMsg;
-  if(computerChoice==='Ball'){
-    resultMsg='user won.';
-  } else  if(computerChoice==='Bat'){
-    resultMsg=`It's a tie`;
-  } else {
-    resultMsg='computer won.';
-  }
-  alert(`user choice is: ${userchoice} \n computer choice is: ${computerChoice} \n${resultMsg}`);
+  let resultMsg=getResult(computerChoice,userchoice);
+  
+  showResult(userchoice,computerChoice,resultMsg);
   "
     >
       Bat
@@ -35,29 +30,17 @@
     <button onclick="
   
   console.log('you have chosen ball');
-  userchoice='ball';
+  userchoice='Ball';
    computerChoice= generateComputerChoice();
-  if(computerChoice==='Ball'){
-    resultMsg='tie';
-  } else  if(computerChoice==='Bat'){
-    resultMsg=`computer won`;
-  } else {
-    resultMsg='user won';
-  }
-  alert(`user choice is: ${userchoice} \n computer choice is: ${computerChoice} \n${resultMsg}`);
+  resultMsg=getResult(computerChoice,userchoice);
+  showResult(userchoice,computerChoice,resultMsg);
   ">Ball</button>
     <button onclick="
-   userchoice='stump';
+   userchoice='Stump';
   console.log('you have chosen stump');
   computerChoice= generateComputerChoice();
-  if(computerChoice==='Ball'){
-    resultMsg='computer won';
-  } else  if(computerChoice==='Bat'){
-    resultMsg=`user won`;
-  } else {
-    resultMsg='tie';
-  }
-  alert(`user choice is: ${userchoice} \n computer choice is: ${computerChoice} \n${resultMsg}`);
+  resultMsg=getResult(computerChoice,userchoice);
+showResult(userchoice,computerChoice,resultMsg);
   ">Stump</button>
   <script>
     function generateComputerChoice(){
@@ -75,6 +58,36 @@
   }
   return computerChoice;
 }
+
+function getResult(computerChoice,userchoice){
+ if(computerChoice===userchoice){
+ return `It's a tie`;
+} else if(userchoice==='Bat'){
+    if(computerChoice==='Ball')
+    return 'user won.';
+  else 
+    return 'computer won.';
+  
+  }
+  else if(userchoice==='Ball'){
+     if(computerChoice==='Bat'){
+   return `computer won`;
+  } else {
+    return 'user won';
+  }
+  }
+  else{
+    if(computerChoice==='Ball'){
+    return 'computer won';
+  } else {
+    return `user won`;
+  } 
+  }
+}
+function showResult(userMove,computerMove,result){
+  alert(`user choice is: ${userMove} \n computer choice is: ${computerMove} \n${result}`);
+}
+
 
   </script>
   </body>
